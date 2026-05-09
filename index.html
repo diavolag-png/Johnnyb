@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0e1f">
+<meta name="description" content="Solunar ημερολόγιο παράκτιου ψαρέματος, καιρός & θάλασσα">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<title>Johnny be good tonight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--void:#06080f;--midnight:#0a0e1f;--twilight:#131836;--surface:#1a2249;--surface-2:#232c5c;--line:rgba(232,196,79,.16);--line-strong:rgba(232,196,79,.32);--cream:#f4e8d4;--cream-soft:#d4c8a4;--muted:#8893b8;--dim:#5a6489;--gold:#e8c44f;--gold-deep:#b89a3d;--gold-glow:rgba(232,196,79,.45);--sea:#4fb3e8;--sea-deep:#2a7fb8;--foam:#a8d8f0;--best:#7cffb1;--best-deep:#2da671;--good:#e8c44f;--fair:#d4843d;--poor:#ff6b6b;--display:'DM Serif Display',Georgia,serif;--body:'Spectral',Georgia,serif;--mono:'JetBrains Mono','SF Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;width:100%;background:var(--midnight);color:var(--cream);font-family:var(--body);font-weight:400;-webkit-font-smoothing:antialiased;overflow:hidden;user-select:none;-webkit-user-select:none}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 80% 10%,rgba(232,196,79,.08) 0%,transparent 50%),radial-gradient(ellipse at 10% 90%,rgba(79,179,232,.06) 0%,transparent 50%);pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background-image:radial-gradient(1px 1px at 23% 17%,rgba(244,232,212,.6),transparent),radial-gradient(1px 1px at 67% 31%,rgba(244,232,212,.4),transparent),radial-gradient(1px 1px at 41% 73%,rgba(244,232,212,.5),transparent),radial-gradient(1px 1px at 89% 65%,rgba(244,232,212,.3),transparent),radial-gradient(1px 1px at 13% 47%,rgba(244,232,212,.4),transparent),radial-gradient(2px 2px at 78% 88%,rgba(244,232,212,.3),transparent),radial-gradient(1px 1px at 52% 12%,rgba(244,232,212,.5),transparent),radial-gradient(1px 1px at 31% 91%,rgba(244,232,212,.3),transparent);pointer-events:none;z-index:0;opacity:.7}
+header{position:fixed;top:0;left:0;right:0;height:calc(64px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);z-index:100;background:linear-gradient(180deg,rgba(10,14,31,.96) 0%,rgba(10,14,31,.85) 100%);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;padding-left:18px;padding-right:14px}
+.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.brand-moon{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4e0a4 0%,var(--gold) 50%,var(--gold-deep) 90%);box-shadow:0 0 22px var(--gold-glow),inset -8px -4px 10px rgba(0,0,0,.4);flex-shrink:0;position:relative}
+.brand-moon::after{content:'';position:absolute;width:11px;height:11px;border-radius:50%;top:6px;left:8px;background:rgba(255,240,200,.45);filter:blur(2px)}
+.brand-text{display:flex;flex-direction:column;line-height:1;min-width:0}
+.brand-name{font-family:var(--display);font-size:clamp(14px,4.6vw,18px);font-style:italic;color:var(--gold);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.brand-tag{font-family:var(--mono);font-size:8.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.refresh-btn{width:38px;height:38px;background:transparent;border:1px solid var(--line);border-radius:50%;color:var(--cream-soft);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.refresh-btn:active{background:var(--surface)}
+.refresh-btn.spinning svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+main{position:fixed;top:calc(64px + env(safe-area-inset-top));bottom:calc(64px + env(safe-area-inset-bottom));left:0;right:0;overflow-y:auto;overflow-x:hidden;z-index:1;-webkit-overflow-scrolling:touch}
+main::-webkit-scrollbar{display:none;width:0}
+.tab{display:none;padding:18px 16px 32px;animation:fadeIn .35s}
+.tab.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section-title{font-family:var(--display);font-size:22px;color:var(--cream);margin:26px 0 12px;letter-spacing:-.3px;display:flex;align-items:baseline;gap:10px}
+.section-title::before{content:'';display:inline-block;width:24px;height:2px;background:var(--gold);position:relative;top:-5px}
+.section-title small{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-deep);font-weight:400;margin-left:auto}
+.tab > .section-title:first-child{margin-top:0}
+.card{background:linear-gradient(160deg,var(--surface) 0%,rgba(19,24,54,.7) 100%);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;position:relative;overflow:hidden}
+.hero{position:relative;background:linear-gradient(160deg,var(--surface) 0%,var(--twilight) 100%);border:1px solid var(--line-strong);border-radius:18px;padding:24px 22px 26px;overflow:hidden;margin-bottom:18px}
+.hero::before{content:'';position:absolute;top:-30px;right:-30px;width:200px;height:200px;background:radial-gradient(circle,var(--gold-glow) 0%,transparent 65%);filter:blur(20px);pointer-events:none}
+.hero-date{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-deep);margin-bottom:14px}
+.hero-rating-row{display:flex;align-items:center;gap:18px;margin-bottom:18px;position:relative;z-index:1}
+.moon-visual{position:relative;width:80px;height:80px;flex-shrink:0}
+.moon-base{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4e0a4 0%,var(--gold) 50%,var(--gold-deep) 90%);box-shadow:0 0 26px var(--gold-glow),inset -10px -6px 14px rgba(0,0,0,.4);overflow:hidden}
+.moon-shadow{position:absolute;inset:0;border-radius:50%;background:var(--midnight);transition:transform .8s ease}
+.hero-rating-text{flex:1;min-width:0}
+.rating-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.rating-value{font-family:var(--display);font-size:32px;line-height:1;letter-spacing:-.5px;margin-bottom:8px}
+.rating-value.best{color:var(--best);text-shadow:0 0 24px rgba(124,255,177,.4)}
+.rating-value.good{color:var(--gold);text-shadow:0 0 16px var(--gold-glow)}
+.rating-value.fair{color:var(--fair)}
+.rating-value.poor{color:var(--poor)}
+.rating-stars{font-size:14px;letter-spacing:3px;color:var(--gold)}
+.rating-stars .empty{color:var(--dim)}
+.hero-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:16px;border-top:1px solid var(--line);position:relative;z-index:1}
+.info-label{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.info-value{font-family:var(--display);font-size:17px;color:var(--cream)}
+.info-value small{font-family:var(--body);font-size:11px;color:var(--muted);font-style:italic;margin-left:4px}
+.periods-card{padding:6px 18px}
+.period-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.period-row:last-child{border-bottom:none}
+.period-icon{width:36px;height:36px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.period-row.major .period-icon{background:radial-gradient(circle,rgba(232,196,79,.25) 0%,var(--surface-2) 70%);border-color:var(--gold-deep)}
+.period-info{flex:1;min-width:0}
+.period-type{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.period-row.major .period-type{color:var(--gold)}
+.period-time{font-family:var(--display);font-size:18px;color:var(--cream);letter-spacing:.3px}
+.period-duration{font-family:var(--mono);font-size:11px;color:var(--cream-soft);text-align:right;flex-shrink:0;letter-spacing:.5px}
+.times-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.time-cell{padding:14px 18px;border-right:1px solid var(--line)}
+.time-cell:nth-child(2n){border-right:none}
+.time-cell:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.time-cell-icon{font-size:20px;margin-bottom:6px;display:block}
+.time-cell-label{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.time-cell-value{font-family:var(--display);font-size:20px;color:var(--cream)}
+.shore-card{padding:16px 18px}
+.shore-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.shore-row:last-child{border-bottom:none}
+.shore-row.verdict{margin-top:8px;padding:11px 14px;background:rgba(124,255,177,.08);border:1px solid rgba(124,255,177,.25);border-radius:10px}
+.shore-row.verdict.bad{background:rgba(255,107,107,.08);border-color:rgba(255,107,107,.25)}
+.shore-row.verdict.mid{background:rgba(212,132,61,.08);border-color:rgba(212,132,61,.3)}
+.shore-icon{width:34px;height:34px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.shore-info{flex:1;min-width:0}
+.shore-label{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.shore-value{font-family:var(--display);font-size:16px;color:var(--cream)}
+.shore-tag{font-family:var(--mono);font-size:10px;letter-spacing:.5px;padding:3px 8px;border-radius:10px;flex-shrink:0}
+.shore-tag.good{background:rgba(124,255,177,.18);color:var(--best)}
+.shore-tag.bad{background:rgba(255,107,107,.18);color:var(--poor)}
+.shore-tag.mid{background:rgba(212,132,61,.18);color:var(--fair)}
+.verdict-text{font-family:var(--body);font-size:14px;color:var(--cream);font-style:italic}
+.baro-card{padding:18px}
+.baro-main{display:flex;align-items:flex-end;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.baro-value{font-family:var(--display);font-size:42px;line-height:.9;color:var(--cream);letter-spacing:-1px}
+.baro-value small{font-family:var(--mono);font-size:13px;color:var(--muted);margin-left:4px;letter-spacing:.5px}
+.baro-trend-block{flex:1;min-width:0}
+.baro-trend{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:14px;font-family:var(--mono);font-size:11px;letter-spacing:.5px}
+.baro-trend.up{background:rgba(124,255,177,.14);color:var(--best)}
+.baro-trend.down{background:rgba(255,107,107,.14);color:var(--poor)}
+.baro-trend.steady{background:rgba(136,147,184,.14);color:var(--muted)}
+.baro-status{font-family:var(--body);font-size:13px;font-style:italic;color:var(--cream-soft);margin-top:6px;line-height:1.4}
+.baro-scale-wrap{margin-bottom:24px}
+.baro-scale-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:.5px;margin-bottom:5px}
+.baro-scale{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,rgba(255,107,107,.4) 0%,rgba(212,132,61,.5) 22%,rgba(124,255,177,.55) 45%,rgba(124,255,177,.55) 58%,rgba(232,196,79,.5) 75%,rgba(255,107,107,.4) 100%);overflow:visible}
+.baro-scale::before{content:'';position:absolute;top:-2px;bottom:-2px;left:35%;right:35%;border:1px dashed var(--best);border-radius:5px;opacity:.6}
+.baro-pointer{position:absolute;top:-7px;width:3px;height:24px;background:var(--cream);box-shadow:0 0 8px rgba(244,232,212,.6);transition:left .5s ease;border-radius:1px}
+.baro-ideal-tag{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:8px;color:var(--best);letter-spacing:1px;text-transform:uppercase}
+.baro-explainer{margin-top:8px;padding:14px;background:rgba(10,14,31,.5);border:1px solid var(--line);border-radius:10px}
+.baro-ex-title{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-deep);margin-bottom:8px}
+.baro-ex-row{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.5}
+.baro-ex-row:last-child{border-bottom:none}
+.baro-ex-icon{font-family:var(--mono);font-weight:700;font-size:14px;flex-shrink:0;width:22px;text-align:center}
+.baro-ex-row.up .baro-ex-icon{color:var(--best)}
+.baro-ex-row.down .baro-ex-icon{color:var(--poor)}
+.baro-ex-row.ideal .baro-ex-icon{color:var(--gold)}
+.baro-ex-row.steady .baro-ex-icon{color:var(--muted)}
+.baro-ex-text{color:var(--cream-soft)}
+.baro-ex-text b{color:var(--cream);font-weight:600}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding:0 4px}
+.cal-month{font-family:var(--display);font-size:24px;color:var(--cream);letter-spacing:-.3px}
+.cal-month small{font-family:var(--mono);font-size:11px;color:var(--gold-deep);letter-spacing:2px;margin-left:8px}
+.cal-nav{display:flex;gap:8px}
+.cal-nav-btn{width:36px;height:36px;background:var(--surface);border:1px solid var(--line);border-radius:50%;color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px}
+.cal-nav-btn:active{background:var(--surface-2)}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px}
+.cal-weekday{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;padding:4px 0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-day{aspect-ratio:1/1;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:5px 4px 4px;display:flex;flex-direction:column;position:relative;cursor:pointer;transition:transform .15s;overflow:hidden}
+.cal-day:active{transform:scale(.94)}
+.cal-day.empty{background:transparent;border:none;cursor:default}
+.cal-day.empty:active{transform:none}
+.cal-day.today{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 14px rgba(232,196,79,.2)}
+.cal-day-num{font-family:var(--display);font-size:15px;color:var(--cream);line-height:1}
+.cal-day-moon{font-size:11px;margin-top:auto;opacity:.85}
+.cal-day-dot{position:absolute;bottom:4px;right:4px;width:6px;height:6px;border-radius:50%}
+.cal-day.best .cal-day-num{color:var(--best)}
+.cal-day.best{border-color:rgba(124,255,177,.45)}
+.cal-day.best .cal-day-dot{background:var(--best);box-shadow:0 0 6px var(--best)}
+.cal-day.good .cal-day-dot{background:var(--gold);box-shadow:0 0 6px var(--gold)}
+.cal-day.fair .cal-day-dot{background:var(--fair)}
+.cal-day.poor .cal-day-dot{background:var(--poor);opacity:.6}
+.cal-legend{display:flex;justify-content:space-around;gap:6px;margin-top:18px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.legend-item{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--cream-soft)}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+.modal-backdrop{position:fixed;inset:0;background:rgba(6,8,15,.85);backdrop-filter:blur(10px);z-index:1000;display:none;align-items:flex-end;animation:fadeIn .25s}
+.modal-backdrop.active{display:flex}
+.modal{width:100%;max-height:85vh;background:linear-gradient(180deg,var(--twilight) 0%,var(--midnight) 100%);border-top:1px solid var(--line-strong);border-radius:24px 24px 0 0;padding:22px 18px calc(28px + env(safe-area-inset-bottom));overflow-y:auto;animation:slideUp .35s cubic-bezier(.2,.7,.3,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:48px;height:4px;background:var(--line-strong);border-radius:2px;margin:0 auto 18px}
+.modal-date{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-deep);margin-bottom:6px}
+.modal-title{font-family:var(--display);font-size:26px;color:var(--cream);margin-bottom:18px;letter-spacing:-.5px}
+.location-card{background:linear-gradient(135deg,var(--surface) 0%,var(--surface-2) 100%);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.location-icon{font-size:22px}
+.location-info{flex:1;min-width:0}
+.location-name{font-family:var(--display);font-size:17px;color:var(--cream);margin-bottom:2px}
+.location-coords{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.5px}
+.location-btn{background:transparent;border:1px solid var(--line-strong);color:var(--gold);padding:7px 13px;border-radius:20px;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.location-btn:active{background:var(--gold);color:var(--midnight)}
+.current-card{position:relative;background:linear-gradient(160deg,var(--surface) 0%,var(--twilight) 100%);border:1px solid var(--line-strong);border-radius:18px;padding:24px 22px;margin-bottom:18px;overflow:hidden}
+.current-card::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(79,179,232,.2) 0%,transparent 60%);filter:blur(15px);pointer-events:none}
+.current-temp-row{display:flex;align-items:flex-start;gap:18px;position:relative;z-index:1}
+.current-icon{font-size:54px;line-height:1;flex-shrink:0}
+.current-temp{font-family:var(--display);font-size:64px;line-height:.85;letter-spacing:-2px;color:var(--cream)}
+.current-temp small{font-size:24px;vertical-align:super;color:var(--gold)}
+.current-meta{margin-top:6px;font-family:var(--body);font-style:italic;font-size:14px;color:var(--cream-soft)}
+.current-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);position:relative;z-index:1}
+.cs-label{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.cs-value{font-family:var(--display);font-size:18px;color:var(--cream)}
+.hourly-strip{display:flex;gap:10px;overflow-x:auto;padding:6px 4px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hourly-strip::-webkit-scrollbar{display:none}
+.hour-card{flex:0 0 76px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 8px 12px;text-align:center}
+.hour-time{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.5px;margin-bottom:4px}
+.hour-icon{font-size:20px;margin:4px 0}
+.hour-temp{font-family:var(--display);font-size:17px;color:var(--cream);margin-top:2px}
+.hour-wind{font-family:var(--mono);font-size:9px;color:var(--sea);margin-top:2px}
+.daily-row{display:grid;grid-template-columns:64px 30px 1fr 90px;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.daily-row:last-child{border-bottom:none}
+.daily-name{font-family:var(--display);font-size:15px;color:var(--cream)}
+.daily-name small{display:block;font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:2px;font-weight:400}
+.daily-icon{font-size:22px;text-align:center}
+.daily-rating{font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.daily-rating.best{color:var(--best)}
+.daily-rating.good{color:var(--gold)}
+.daily-rating.fair{color:var(--fair)}
+.daily-rating.poor{color:var(--poor)}
+.daily-temps{text-align:right;font-family:var(--display);font-size:15px}
+.daily-temps .high{color:var(--cream)}
+.daily-temps .low{color:var(--muted);margin-left:6px}
+.compass-card{padding:18px}
+.compass-row{display:flex;align-items:center;gap:18px}
+.compass{position:relative;width:120px;height:120px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle,var(--twilight) 0%,var(--midnight) 80%);border:1px solid var(--line-strong);box-shadow:inset 0 0 18px rgba(0,0,0,.4),0 0 18px rgba(232,196,79,.08)}
+.compass-mark{position:absolute;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.5px}
+.compass-mark.n{top:7px;left:50%;transform:translateX(-50%)}
+.compass-mark.e{right:8px;top:50%;transform:translateY(-50%)}
+.compass-mark.s{bottom:7px;left:50%;transform:translateX(-50%);color:var(--muted)}
+.compass-mark.w{left:8px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.compass-arrow{position:absolute;top:50%;left:50%;width:5px;height:48px;margin-left:-2.5px;margin-top:-48px;background:linear-gradient(180deg,var(--sea) 0%,var(--sea-deep) 100%);transform-origin:50% 100%;transition:transform .8s ease;border-radius:3px 3px 1px 1px;box-shadow:0 0 10px rgba(79,179,232,.5)}
+.compass-arrow::before{content:'';position:absolute;top:-4px;left:-3px;width:11px;height:11px;border-radius:50%;background:var(--sea);box-shadow:0 0 8px var(--sea)}
+.compass-center{position:absolute;top:50%;left:50%;width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--gold);border-radius:50%;box-shadow:0 0 8px var(--gold-glow)}
+.wind-info{flex:1;min-width:0}
+.wind-speed{font-family:var(--display);font-size:36px;color:var(--cream);line-height:.9;letter-spacing:-1px;margin-bottom:2px}
+.wind-speed small{font-family:var(--mono);font-size:13px;color:var(--muted);margin-left:4px;letter-spacing:.5px}
+.wind-dir{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--cream-soft);text-transform:uppercase;margin-bottom:8px}
+.wind-tag{display:inline-block;font-family:var(--mono);font-size:10px;padding:4px 10px;border-radius:12px;letter-spacing:.5px}
+.wind-tag.good{background:rgba(124,255,177,.15);color:var(--best)}
+.wind-tag.bad{background:rgba(255,107,107,.15);color:var(--poor)}
+.wind-tag.mid{background:rgba(212,132,61,.15);color:var(--fair)}
+.wind-explain{margin-top:12px;padding:10px 12px;background:rgba(10,14,31,.4);border-radius:8px;font-family:var(--body);font-style:italic;font-size:12px;color:var(--cream-soft);line-height:1.5}
+.sea-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.sea-cell{padding:14px 16px;border-right:1px solid var(--line)}
+.sea-cell:nth-child(2n){border-right:none}
+.sea-cell:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.sea-cell-icon{font-size:18px;margin-bottom:5px;display:block}
+.sea-cell-label{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.sea-cell-value{font-family:var(--display);font-size:18px;color:var(--cream)}
+.sea-cell-value small{font-family:var(--mono);font-size:10px;color:var(--cream-soft);margin-left:3px}
+.fish-card{padding:6px 18px}
+.fish-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.fish-row:last-child{border-bottom:none}
+.fish-emoji{font-size:26px;flex-shrink:0;width:34px;text-align:center}
+.fish-info{flex:1;min-width:0}
+.fish-name{font-family:var(--display);font-size:17px;color:var(--cream);margin-bottom:2px}
+.fish-bait{font-family:var(--body);font-size:12px;font-style:italic;color:var(--cream-soft)}
+.fish-rating{font-family:var(--mono);font-size:10px;letter-spacing:.5px;padding:3px 8px;border-radius:10px}
+.fish-rating.peak{background:rgba(124,255,177,.18);color:var(--best)}
+.fish-rating.active{background:rgba(232,196,79,.18);color:var(--gold)}
+.fish-rating.low{background:rgba(136,147,184,.14);color:var(--muted)}
+.log-add-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-deep) 100%);color:var(--midnight);border:none;border-radius:12px;font-family:var(--display);font-size:17px;font-style:italic;letter-spacing:.3px;cursor:pointer;margin-bottom:16px;box-shadow:0 4px 18px rgba(232,196,79,.25)}
+.log-add-btn:active{transform:scale(.98)}
+.log-empty{text-align:center;padding:36px 18px;color:var(--muted)}
+.log-empty-icon{font-size:48px;margin-bottom:12px;opacity:.5}
+.log-empty-text{font-family:var(--body);font-style:italic;font-size:14px;color:var(--cream-soft);line-height:1.5}
+.log-entry{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;position:relative}
+.log-entry-date{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-deep);margin-bottom:6px}
+.log-entry-fish{font-family:var(--display);font-size:18px;color:var(--cream);margin-bottom:4px}
+.log-entry-meta{font-family:var(--body);font-size:12px;font-style:italic;color:var(--cream-soft);line-height:1.5}
+.log-entry-conditions{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.3px}
+.log-entry-del{position:absolute;top:10px;right:10px;background:transparent;border:none;color:var(--dim);cursor:pointer;padding:6px;font-size:16px}
+.log-entry-del:active{color:var(--poor)}
+.log-form{background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;padding:16px;margin-bottom:16px}
+.form-group{margin-bottom:12px}
+.form-label{display:block;font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-deep);margin-bottom:6px}
+.form-input,.form-textarea,.form-select{width:100%;padding:11px 12px;background:var(--midnight);border:1px solid var(--line);border-radius:8px;color:var(--cream);font-family:var(--body);font-size:14px;-webkit-appearance:none}
+.form-input:focus,.form-textarea:focus,.form-select:focus{outline:none;border-color:var(--gold)}
+.form-textarea{min-height:60px;resize:vertical;font-family:var(--body)}
+.form-row{display:flex;gap:10px}
+.form-row > *{flex:1}
+.form-buttons{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;padding:12px;border:none;border-radius:10px;font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.btn-primary{background:var(--gold);color:var(--midnight);font-weight:700}
+.btn-secondary{background:transparent;color:var(--cream-soft);border:1px solid var(--line)}
+.btn:active{transform:scale(.97)}
+.toast{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(140px);background:var(--surface-2);border:1px solid var(--line-strong);color:var(--cream);padding:12px 18px;border-radius:24px;font-family:var(--body);font-size:13px;font-style:italic;box-shadow:0 8px 28px rgba(0,0,0,.5);z-index:2000;transition:transform .3s cubic-bezier(.2,.7,.3,1);max-width:88%;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.success{border-color:rgba(124,255,177,.4);color:var(--best)}
+.toast.error{border-color:rgba(255,107,107,.4);color:var(--poor)}
+.loading{display:flex;align-items:center;justify-content:center;padding:30px;font-family:var(--body);font-style:italic;color:var(--muted)}
+.loading::before{content:'';width:18px;height:18px;margin-right:10px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
+nav.tabbar{position:fixed;bottom:0;left:0;right:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(0deg,rgba(10,14,31,.98) 0%,rgba(10,14,31,.88) 100%);border-top:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;z-index:100}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;border:none;cursor:pointer;color:var(--muted);padding:8px 4px;position:relative;font-family:var(--body)}
+.tab-btn-icon{font-size:20px;line-height:1}
+.tab-btn-label{font-family:var(--mono);font-size:9px;letter-spacing:.5px;text-transform:uppercase}
+.tab-btn.active{color:var(--gold)}
+.tab-btn.active::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:2px;background:var(--gold);border-radius:0 0 2px 2px;box-shadow:0 0 8px var(--gold-glow)}
+.tab-btn:active{color:var(--cream)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-moon"></div>
+    <div class="brand-text">
+      <div class="brand-name">Johnny be good tonight</div>
+      <div class="brand-tag">Solunar · Παράκτιο</div>
+    </div>
+  </div>
+  <button class="refresh-btn" id="refreshBtn" aria-label="Ανανέωση">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="tab active" id="tab-today" data-tab="today">
+    <div class="hero">
+      <div class="hero-date" id="hero-date">—</div>
+      <div class="hero-rating-row">
+        <div class="moon-visual">
+          <div class="moon-base"></div>
+          <div class="moon-shadow" id="moon-shadow"></div>
+        </div>
+        <div class="hero-rating-text">
+          <div class="rating-label">Ψάρεμα σήμερα</div>
+          <div class="rating-value" id="hero-rating">Φόρτωση…</div>
+          <div class="rating-stars" id="hero-stars">·····</div>
+        </div>
+      </div>
+      <div class="hero-info-grid">
+        <div><div class="info-label">Φάση φεγγαριού</div><div class="info-value" id="moon-phase-name">—</div></div>
+        <div><div class="info-label">Φωτισμός</div><div class="info-value" id="moon-illum">—<small>%</small></div></div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Ώρες δραστηριότητας <small>solunar</small></h2>
+    <div class="card periods-card" id="periods-list"><div class="loading">Υπολογισμός περιόδων…</div></div>
+
+    <h2 class="section-title">Ήλιος & Φεγγάρι</h2>
+    <div class="card">
+      <div class="times-grid">
+        <div class="time-cell"><span class="time-cell-icon">🌅</span><div class="time-cell-label">Ανατολή ηλίου</div><div class="time-cell-value" id="sun-rise">—</div></div>
+        <div class="time-cell"><span class="time-cell-icon">🌇</span><div class="time-cell-label">Δύση ηλίου</div><div class="time-cell-value" id="sun-set">—</div></div>
+        <div class="time-cell"><span class="time-cell-icon">🌔</span><div class="time-cell-label">Ανατολή φεγγαριού</div><div class="time-cell-value" id="moon-rise">—</div></div>
+        <div class="time-cell"><span class="time-cell-icon">🌒</span><div class="time-cell-label">Δύση φεγγαριού</div><div class="time-cell-value" id="moon-set">—</div></div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Συνθήκες ακτής <small>τώρα</small></h2>
+    <div class="card shore-card" id="shore-card"><div class="loading">Φόρτωση συνθηκών…</div></div>
+
+    <h2 class="section-title">Βαρομετρικό <small>πιο σημαντικό απ' όλα</small></h2>
+    <div class="card baro-card" id="baro-card"><div class="loading">Φόρτωση πίεσης…</div></div>
+  </section>
+
+  <section class="tab" id="tab-calendar" data-tab="calendar">
+    <div class="cal-header">
+      <div class="cal-month" id="cal-month">—</div>
+      <div class="cal-nav">
+        <button class="cal-nav-btn" id="cal-prev">‹</button>
+        <button class="cal-nav-btn" id="cal-next">›</button>
+      </div>
+    </div>
+    <div class="cal-weekdays">
+      <div class="cal-weekday">Δε</div><div class="cal-weekday">Τρ</div><div class="cal-weekday">Τε</div><div class="cal-weekday">Πε</div><div class="cal-weekday">Πα</div><div class="cal-weekday">Σα</div><div class="cal-weekday">Κυ</div>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-legend">
+      <div class="legend-item"><span class="legend-dot" style="background:var(--best);box-shadow:0 0 6px var(--best);"></span>Άριστο</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--gold);"></span>Καλό</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--fair);"></span>Μέτριο</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--poor);opacity:.6;"></span>Φτωχό</div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-weather" data-tab="weather">
+    <div class="location-card">
+      <div class="location-icon">📍</div>
+      <div class="location-info">
+        <div class="location-name" id="loc-name">Σαλαμίνα</div>
+        <div class="location-coords" id="loc-coords">37.9480° N · 23.4620° E</div>
+      </div>
+      <button class="location-btn" id="loc-btn">GPS</button>
+    </div>
+    <div class="current-card" id="current-card"><div class="loading">Φόρτωση καιρού…</div></div>
+    <h2 class="section-title">Ανά ώρα <small>επόμενο 24ωρο</small></h2>
+    <div class="card" style="padding:0;"><div class="hourly-strip" id="hourly-strip"></div></div>
+    <h2 class="section-title">Άνεμος <small>για παράκτιο</small></h2>
+    <div class="card compass-card" id="wind-card"><div class="loading">—</div></div>
+    <h2 class="section-title">Θάλασσα</h2>
+    <div class="card" id="sea-card"><div class="loading">Φόρτωση θαλάσσιας πρόγνωσης…</div></div>
+    <h2 class="section-title">Επόμενες 7 μέρες</h2>
+    <div class="card" id="daily-card" style="padding:0;"><div class="loading">—</div></div>
+    <h2 class="section-title">Ψάρια εποχής <small>Σαρωνικός</small></h2>
+    <div class="card fish-card" id="fish-card"></div>
+  </section>
+
+  <section class="tab" id="tab-log" data-tab="log">
+    <button class="log-add-btn" id="log-add-btn">+ Νέα καταχώρηση</button>
+    <div id="log-form-wrap"></div>
+    <div id="log-list"></div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button class="tab-btn active" data-target="today"><span class="tab-btn-icon">🌙</span><span class="tab-btn-label">Σήμερα</span></button>
+  <button class="tab-btn" data-target="calendar"><span class="tab-btn-icon">📅</span><span class="tab-btn-label">Μήνας</span></button>
+  <button class="tab-btn" data-target="weather"><span class="tab-btn-icon">🌊</span><span class="tab-btn-label">Καιρός</span></button>
+  <button class="tab-btn" data-target="log"><span class="tab-btn-icon">🎣</span><span class="tab-btn-label">Πιάσιμα</span></button>
+</nav>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal-content">
+    <div class="modal-handle"></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* ═══════════════════════════════════════════════════════════════
+   ASTRONOMICAL CALCULATIONS
+   Adapted from SunCalc (MIT, Vladimir Agafonkin) — only what we need
+═══════════════════════════════════════════════════════════════ */
+const PI=Math.PI, rad=PI/180, e=rad*23.4397, dayMs=86400000, J1970=2440588, J2000=2451545;
+
+const toJulian = d => d.valueOf()/dayMs - 0.5 + J1970;
+const fromJulian = j => new Date((j + 0.5 - J1970) * dayMs);
+const toDays = d => toJulian(d) - J2000;
+
+const rightAscension = (l,b) => Math.atan2(Math.sin(l)*Math.cos(e) - Math.tan(b)*Math.sin(e), Math.cos(l));
+const declination    = (l,b) => Math.asin(Math.sin(b)*Math.cos(e) + Math.cos(b)*Math.sin(e)*Math.sin(l));
+const azimuth   = (H,phi,dec) => Math.atan2(Math.sin(H), Math.cos(H)*Math.sin(phi) - Math.tan(dec)*Math.cos(phi));
+const altitude  = (H,phi,dec) => Math.asin(Math.sin(phi)*Math.sin(dec) + Math.cos(phi)*Math.cos(dec)*Math.cos(H));
+const siderealTime = (d,lw) => rad*(280.16 + 360.9856235*d) - lw;
+
+/* SUN */
+function solarMeanAnomaly(d){return rad*(357.5291 + 0.98560028*d);}
+function eclipticLongitude(M){
+  const C = rad*(1.9148*Math.sin(M) + 0.02*Math.sin(2*M) + 0.0003*Math.sin(3*M));
+  return M + C + rad*102.9372 + PI;
+}
+function sunCoords(d){
+  const M = solarMeanAnomaly(d);
+  const L = eclipticLongitude(M);
+  return {dec: declination(L,0), ra: rightAscension(L,0)};
+}
+
+/* MOON */
+function moonCoords(d){
+  const L = rad*(218.316 + 13.176396*d);
+  const M = rad*(134.963 + 13.064993*d);
+  const F = rad*(93.272 + 13.229350*d);
+  const l = L + rad*6.289*Math.sin(M);
+  const b = rad*5.128*Math.sin(F);
+  const dt = 385001 - 20905*Math.cos(M);
+  return {ra:rightAscension(l,b), dec:declination(l,b), dist:dt};
+}
+
+function getMoonPosition(date,lat,lng){
+  const lw  = rad*-lng, phi = rad*lat, d = toDays(date);
+  const c = moonCoords(d);
+  const H = siderealTime(d,lw) - c.ra;
+  let h = altitude(H,phi,c.dec);
+  h += rad*0.017/Math.tan(h + rad*10.26/(h + rad*5.10)); // refraction
+  return {azimuth:azimuth(H,phi,c.dec), altitude:h, distance:c.dist};
+}
+
+function getMoonIllumination(date){
+  const d = toDays(date || new Date());
+  const s = sunCoords(d), m = moonCoords(d);
+  const sdist = 149598000;
+  const phi = Math.acos(Math.sin(s.dec)*Math.sin(m.dec) + Math.cos(s.dec)*Math.cos(m.dec)*Math.cos(s.ra - m.ra));
+  const inc = Math.atan2(sdist*Math.sin(phi), m.dist - sdist*Math.cos(phi));
+  const angle = Math.atan2(
+    Math.cos(s.dec)*Math.sin(s.ra - m.ra),
+    Math.sin(s.dec)*Math.cos(m.dec) - Math.cos(s.dec)*Math.sin(m.dec)*Math.cos(s.ra - m.ra)
+  );
+  return {
+    fraction:(1 + Math.cos(inc))/2,
+    phase: 0.5 + 0.5*inc*(angle < 0 ? -1 : 1)/PI,
+    angle:angle
+  };
+}
+
+/* SUN times — Astronomical algorithms */
+const J0 = 0.0009;
+function julianCycle(d,lw){return Math.round(d - J0 - lw/(2*PI));}
+function approxTransit(Ht,lw,n){return J0 + (Ht + lw)/(2*PI) + n;}
+function solarTransitJ(ds,M,L){return J2000 + ds + 0.0053*Math.sin(M) - 0.0069*Math.sin(2*L);}
+function hourAngle(h,phi,d){
+  return Math.acos(
+    (Math.sin(h) - Math.sin(phi)*Math.sin(d)) / (Math.cos(phi)*Math.cos(d))
+  );
+}
+function getSetJ(h,lw,phi,dec,n,M,L){
+  const w = hourAngle(h,phi,dec), a = approxTransit(w,lw,n);
+  return solarTransitJ(a,M,L);
+}
+function getSunTimes(date,lat,lng){
+  const lw = rad*-lng, phi = rad*lat;
+  const d = toDays(date);
+  const n = julianCycle(d,lw);
+  const ds = approxTransit(0,lw,n);
+  const M = solarMeanAnomaly(ds);
+  const L = eclipticLongitude(M);
+  const dec = declination(L,0);
+  const Jnoon = solarTransitJ(ds,M,L);
+  const Jset  = getSetJ(rad*-0.833,lw,phi,dec,n,M,L);
+  const Jrise = Jnoon - (Jset - Jnoon);
+  return {sunrise:fromJulian(Jrise), sunset:fromJulian(Jset), solarNoon:fromJulian(Jnoon)};
+}
+
+/* MOON rise/set + transits — search by sampling */
+function hoursLater(date,h){return new Date(date.valueOf() + h*3600000);}
+function getMoonTimes(date,lat,lng){
+  const t = new Date(date);
+  t.setHours(0,0,0,0);
+  const hc = 0.133*rad;
+  let h0 = getMoonPosition(t,lat,lng).altitude - hc;
+  let rise, set, ye, h1, h2, a, b, xe, x1, x2, dx;
+
+  for (let i = 1; i <= 24; i += 2){
+    h1 = getMoonPosition(hoursLater(t,i),    lat, lng).altitude - hc;
+    h2 = getMoonPosition(hoursLater(t,i+1),  lat, lng).altitude - hc;
+
+    a = (h0 + h2)/2 - h1;
+    b = (h2 - h0)/2;
+    xe = -b/(2*a);
+    ye = (a*xe + b)*xe + h1;
+    const d = b*b - 4*a*h1;
+    let roots = 0;
+    if (d >= 0){
+      dx = Math.sqrt(d) / (Math.abs(a)*2);
+      x1 = xe - dx; x2 = xe + dx;
+      if (Math.abs(x1) <= 1) roots++;
+      if (Math.abs(x2) <= 1) roots++;
+      if (x1 < -1) x1 = x2;
+    }
+    if (roots === 1){
+      if (h0 < 0) rise = i + x1;
+      else        set  = i + x1;
+    } else if (roots === 2){
+      rise = i + (ye < 0 ? x2 : x1);
+      set  = i + (ye < 0 ? x1 : x2);
+    }
+    if (rise && set) break;
+    h0 = h2;
+  }
+  const result = {};
+  if (rise) result.rise = hoursLater(t,rise);
+  if (set)  result.set  = hoursLater(t,set);
+  if (!rise && !set) result.alwaysUp = ye > 0;
+  return result;
+}
+
+/* Find moon transits (upper = highest altitude, lower = lowest) by sampling */
+function getMoonTransits(date,lat,lng){
+  const t = new Date(date); t.setHours(0,0,0,0);
+  let upperT = null, lowerT = null;
+  let upperA = -Infinity, lowerA = Infinity;
+  // sample every 5 minutes
+  for (let m = 0; m < 24*60; m += 5){
+    const dt = new Date(t.valueOf() + m*60000);
+    const a = getMoonPosition(dt,lat,lng).altitude;
+    if (a > upperA){upperA = a; upperT = dt;}
+    if (a < lowerA){lowerA = a; lowerT = dt;}
+  }
+  return {upper: upperT, upperAlt: upperA, lower: lowerT, lowerAlt: lowerA};
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SOLUNAR ENGINE — major / minor periods + day rating
+═══════════════════════════════════════════════════════════════ */
+function getSolunarPeriods(date,lat,lng){
+  const transits = getMoonTransits(date,lat,lng);
+  const moonTimes = getMoonTimes(date,lat,lng);
+  const periods = [];
+  // Major: ±1h around upper/lower transit (2 hours total)
+  if (transits.upper) periods.push({
+    type:'major', center: transits.upper, durationMin:120,
+    label: transits.upperAlt > 0 ? 'Φεγγάρι ψηλά' : 'Φεγγάρι (κάτω από ορίζοντα)'
+  });
+  if (transits.lower) periods.push({
+    type:'major', center: transits.lower, durationMin:120,
+    label: 'Φεγγάρι αντιδιαμετρικά'
+  });
+  // Minor: ±30min around moonrise/moonset (1 hour total)
+  if (moonTimes.rise) periods.push({
+    type:'minor', center: moonTimes.rise, durationMin:60, label:'Ανατολή φεγγαριού'
+  });
+  if (moonTimes.set) periods.push({
+    type:'minor', center: moonTimes.set, durationMin:60, label:'Δύση φεγγαριού'
+  });
+  // sort by time
+  periods.sort((a,b) => a.center - b.center);
+  return periods;
+}
+
+function periodTimes(p){
+  const start = new Date(p.center.valueOf() - (p.durationMin/2)*60000);
+  const end   = new Date(p.center.valueOf() + (p.durationMin/2)*60000);
+  return {start,end};
+}
+
+/* Day rating — combines moon phase strength + alignment with sunrise/sunset */
+function rateDay(date,lat,lng){
+  const illum = getMoonIllumination(date);
+  // phase 0=new, 0.25=first qtr, 0.5=full, 0.75=last qtr
+  const phase = illum.phase;
+  let score = 0;
+
+  // Lunar strength (highest at new and full moon — strongest tidal pull)
+  const distFromNew  = Math.min(phase, 1 - phase);          // 0 at new, 0.5 at full
+  const distFromFull = Math.abs(phase - 0.5);                // 0 at full, 0.5 at new
+  const strongest = Math.min(distFromNew, distFromFull);     // 0 at new OR full
+  // 0 → 30 score (very near new/full = +30)
+  score += Math.max(0, 30 - strongest * 100);
+  // Quarters bonus (small)
+  const distFromQ1 = Math.abs(phase - 0.25);
+  const distFromQ3 = Math.abs(phase - 0.75);
+  const distQ = Math.min(distFromQ1, distFromQ3);
+  if (distQ < 0.04) score += 8;
+
+  // Alignment bonuses — major/minor near sunrise/sunset
+  const sun = getSunTimes(date,lat,lng);
+  const periods = getSolunarPeriods(date,lat,lng);
+  const sunEvents = [sun.sunrise, sun.sunset].filter(d => d && !isNaN(d));
+
+  for (const p of periods){
+    if (!p.center) continue;
+    for (const se of sunEvents){
+      const diffMin = Math.abs((p.center - se) / 60000);
+      if (diffMin < 90){
+        score += p.type === 'major' ? 18 : 10;
+        if (diffMin < 30) score += p.type === 'major' ? 8 : 4;
+      }
+    }
+  }
+
+  // Cap and bucket
+  score = Math.min(100, score);
+  let level, label, stars;
+  if (score >= 60){level='best'; label='Άριστο'; stars=4;}
+  else if (score >= 38){level='good'; label='Καλό'; stars=3;}
+  else if (score >= 20){level='fair'; label='Μέτριο'; stars=2;}
+  else {level='poor'; label='Φτωχό'; stars=1;}
+  return {level, label, stars, score: Math.round(score), phase, illum: illum.fraction};
+}
+
+/* Moon phase name + emoji from phase 0..1 */
+function moonPhaseInfo(phase){
+  if (phase < 0.03 || phase > 0.97) return {name:'Νέα Σελήνη',     emoji:'🌑'};
+  if (phase < 0.22)                  return {name:'Αύξων μηνίσκος', emoji:'🌒'};
+  if (phase < 0.28)                  return {name:'Πρώτο τέταρτο',  emoji:'🌓'};
+  if (phase < 0.47)                  return {name:'Αύξουσα',         emoji:'🌔'};
+  if (phase < 0.53)                  return {name:'Πανσέληνος',      emoji:'🌕'};
+  if (phase < 0.72)                  return {name:'Φθίνουσα',        emoji:'🌖'};
+  if (phase < 0.78)                  return {name:'Τελευταίο τέταρτο',emoji:'🌗'};
+                                     return {name:'Φθίνων μηνίσκος', emoji:'🌘'};
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FORMATTERS
+═══════════════════════════════════════════════════════════════ */
+const fmtTime = d => {
+  if (!d || isNaN(d)) return '—';
+  const h = d.getHours().toString().padStart(2,'0');
+  const m = d.getMinutes().toString().padStart(2,'0');
+  return h + ':' + m;
+};
+const MONTHS = ['Ιανουάριος','Φεβρουάριος','Μάρτιος','Απρίλιος','Μάιος','Ιούνιος',
+  'Ιούλιος','Αύγουστος','Σεπτέμβριος','Οκτώβριος','Νοέμβριος','Δεκέμβριος'];
+const MONTHS_SHORT = ['Ιαν','Φεβ','Μάρ','Απρ','Μάι','Ιούν','Ιούλ','Αύγ','Σεπ','Οκτ','Νοέ','Δεκ'];
+const WEEKDAYS = ['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'];
+const WEEKDAYS_SHORT = ['Κυρ','Δευ','Τρί','Τετ','Πέμ','Παρ','Σάβ'];
+
+function fmtDate(d){
+  return WEEKDAYS[d.getDay()] + ' · ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+}
+function fmtShortDate(d){
+  return WEEKDAYS_SHORT[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth()+1);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   STATE & STORAGE
+═══════════════════════════════════════════════════════════════ */
+const DEFAULT_LOC = {lat:37.9480, lng:23.4620, name:'Σαλαμίνα'};
+const state = {
+  loc: loadLoc(),
+  weather: null,
+  marine: null,
+  pressureHistory: [],
+  calMonth: new Date(),
+  log: loadLog()
+};
+
+function loadLoc(){
+  try {
+    const s = localStorage.getItem('johnny.loc');
+    return s ? JSON.parse(s) : {...DEFAULT_LOC};
+  } catch(e){ return {...DEFAULT_LOC}; }
+}
+function saveLoc(){
+  localStorage.setItem('johnny.loc', JSON.stringify(state.loc));
+}
+function loadLog(){
+  try {
+    const s = localStorage.getItem('johnny.log');
+    return s ? JSON.parse(s) : [];
+  } catch(e){ return []; }
+}
+function saveLog(){
+  localStorage.setItem('johnny.log', JSON.stringify(state.log));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FISH IN SEASON — Saronic shore fishing
+═══════════════════════════════════════════════════════════════ */
+const FISH_BY_MONTH = {
+  // 1=Jan ... 12=Dec
+  1:[
+    {name:'Λαβράκι',     emoji:'🐟', bait:'σαρδέλα, γαρίδα, τεχνητά', rating:'peak'},
+    {name:'Σαργός',      emoji:'🐠', bait:'πεταλίδες, καβούρι',         rating:'peak'},
+    {name:'Μελανούρι',   emoji:'🐟', bait:'καραβίδα, γαρίδα',           rating:'active'},
+    {name:'Τσιπούρα',    emoji:'🐟', bait:'γαρίδα, μύδι',                rating:'low'}
+  ],
+  2:[
+    {name:'Λαβράκι',     emoji:'🐟', bait:'σαρδέλα, γαρίδα',             rating:'peak'},
+    {name:'Σαργός',      emoji:'🐠', bait:'πεταλίδες, καβούρι',         rating:'peak'},
+    {name:'Μελανούρι',   emoji:'🐟', bait:'καραβίδα, γαρίδα',           rating:'active'},
+    {name:'Σπάρος',      emoji:'🐠', bait:'σκουλήκι, ψωμί',              rating:'active'}
+  ],
+  3:[
+    {name:'Τσιπούρα',    emoji:'🐟', bait:'γαρίδα, μύδι, σκουλήκι',     rating:'active'},
+    {name:'Λαβράκι',     emoji:'🐟', bait:'σαρδέλα, τεχνητά',            rating:'active'},
+    {name:'Σαργός',      emoji:'🐠', bait:'πεταλίδες, καβούρι',         rating:'peak'},
+    {name:'Σπάρος',      emoji:'🐠', bait:'σκουλήκι, ψωμί',              rating:'peak'},
+    {name:'Μελανούρι',   emoji:'🐟', bait:'γαρίδα, τυρί',                rating:'active'}
+  ],
+  4:[
+    {name:'Τσιπούρα',    emoji:'🐟', bait:'γαρίδα, μύδι',                rating:'peak'},
+    {name:'Λαβράκι',     emoji:'🐟', bait:'σαρδέλα, τεχνητά',            rating:'active'},
+    {name:'Σπάρος',      emoji:'🐠', bait:'σκουλήκι, ψωμί',              rating:'peak'},
+    {name:'Μυλοκόπι',    emoji:'🐟', bait:'γαρίδα, σκουλήκι',           rating:'active'},
+    {name:'Σαργός',      emoji:'🐠', bait:'πεταλίδες',                    rating:'active'}
+  ],
+  5:[
+    {name:'Τσιπούρα',    emoji:'🐟', bait:'γαρίδα, μύδι',                rating:'peak'},
+    {name:'Σπάρος',      emoji:'🐠', bait:'σκουλήκι, ψωμί',              rating:'peak'},
+    {name:'Μυλοκόπι',    emoji:'🐟', bait:'γαρίδα, σκουλήκι',           rating:'peak'},
+    {name:'Μουρμούρα',   emoji:'🐠', bait:'σκουλήκι, γαρίδα',           rating:'active'},
+    {name:'Λαβράκι',     emoji:'🐟', bait:'τεχνητά, σαρδέλα',            rating:'active'},
+    {name:'Σαργός',      emoji:'🐠', bait:'καβούρι, πεταλίδες',         rating:'low'}
+  ],
+  6:[
+    {name:'Τσιπούρα',    emoji:'🐟', bait:'γαρίδα, μύδι',                rating:'active'},
+    {name:'Μυλοκόπι',    emoji:'🐟', bait:'γαρίδα, σκουλήκι',           rating:'peak'},
+    {name:'Μουρμούρα',   emoji:'🐠', bait:'σκουλήκι, γαρίδα',           rating:'peak'},
+    {name:'Σπάρος',      emoji:'🐠', bait:'ψωμί, σκουλήκι',              rating:'peak'},
+    {name:'Μπαρμπούνι',  emoji:'🐠', bait:'σκουλήκι',                     rating:'active'},
+    {name:'Γόπα',        emoji:'🐟', bait:'ψωμί, σκουλήκι',              rating:'peak'},
+    {name:'Λιθρίνι',     emoji:'🐟', bait:'γαρίδα, μύδι, καλαμάρι',     rating:'active'},
+    {name:'Φαγκρόπουλο', emoji:'🐠', bait:'καλαμάρι, σαρδέλα',          rating:'active'},
+    {name:'Σαργός',      emoji:'🐠', bait:'καβούρι, πεταλίδες',         rating:'low'}
+  ],
+  7:[
+    {name:'Μυλοκόπι',    emoji:'🐟', bait:'γαρίδα, σκουλήκι',           rating:'peak'},
+    {name:'Μουρμούρα',   emoji:'🐠', bait:'σκουλήκι, γαρίδα',           rating:'peak'},
+    {name:'Σπάρος',      emoji:'🐠', bait:'ψωμί, σκουλήκι',              rating:'peak'},
+    {name:'Μπαρμπούνι',  emoji:'🐠', bait:'σκουλήκι',                     rating:'peak'},
+    {name:'Γόπα',        emoji:'🐟', bait:'ψωμί',                          rating:'peak'},
+    {name:'Λιθρίνι',     emoji:'🐟', bait:'γαρίδα, μύδι, καλαμάρι',     rating:'peak'},
+    {name:'Φαγκρόπουλο', emoji:'🐠', bait:'καλαμάρι, σαρδέλα',          rating:'peak'},
+    {name:'Τσιπούρα',    emoji:'🐟', bait:'γαρίδα — βραδινές ώρες',    rating:'active'},
+    {name:'Σαργός',      emoji:'🐠', bait:'καβούρι, πεταλίδες',         rating:'low'}
+  ],
+  8:[
+    {name:'Μυλοκόπι',    emoji:'🐟', bait:'γαρίδα, σκουλήκι',           rating:'peak'},
+    {name:'Μουρμούρα',   emoji:'🐠', bait:'σκουλήκι',                     rating:'peak'},
+    {name:'Μπαρμπούνι',  emoji:'🐠', bait:'σκουλήκι',                     rating:'peak'},
+    {name:'Γόπα',        emoji:'🐟', bait:'ψωμί',                          rating:'peak'},
+    {name:'Λιθρίνι',     emoji:'🐟', bait:'γαρίδα, μύδι, καλαμάρι',     rating:'peak'},
+    {name:'Φαγκρόπουλο', emoji:'🐠', bait:'καλαμάρι, σαρδέλα',          rating:'peak'},
+    {name:'Σπάρος',      emoji:'🐠', bait:'ψωμί, σκουλήκι',              rating:'active'},
+    {name:'Λαβράκι',     emoji:'🐟', bait:'τεχνητά — αυγή/σούρουπο',   rating:'active'},
+    {name:'Σαργός',      emoji:'🐠', bait:'καβούρι, πεταλίδες',         rating:'low'}
+  ],
+  9:[
+    {name:'Λαβράκι',     emoji:'🐟', bait:'τεχνητά, σαρδέλα',            rating:'peak'},
+    {name:'Τσιπούρα',    emoji:'🐟', bait:'γαρίδα, μύδι',                rating:'peak'},
+    {name:'Λιθρίνι',     emoji:'🐟', bait:'γαρίδα, καλαμάρι',           rating:'peak'},
+    {name:'Φαγκρόπουλο', emoji:'🐠', bait:'καλαμάρι, σαρδέλα',          rating:'peak'},
+    {name:'Σαργός',      emoji:'🐠', bait:'πεταλίδες, καβούρι',         rating:'active'},
+    {name:'Μυλοκόπι',    emoji:'🐟', bait:'γαρίδα, σκουλήκι',           rating:'active'},
+    {name:'Σπάρος',      emoji:'🐠', bait:'ψωμί, σκουλήκι',              rating:'active'}
+  ],
+  10:[
+    {name:'Λαβράκι',     emoji:'🐟', bait:'τεχνητά, σαρδέλα',            rating:'peak'},
+    {name:'Τσιπούρα',    emoji:'🐟', bait:'γαρίδα, μύδι, καβούρι',     rating:'peak'},
+    {name:'Σαργός',      emoji:'🐠', bait:'πεταλίδες, καβούρι',         rating:'peak'},
+    {name:'Μελανούρι',   emoji:'🐟', bait:'καραβίδα, γαρίδα',           rating:'active'},
+    {name:'Λιθρίνι',     emoji:'🐟', bait:'γαρίδα, καλαμάρι',           rating:'active'},
+    {name:'Φαγκρόπουλο', emoji:'🐠', bait:'καλαμάρι, σαρδέλα',          rating:'active'}
+  ],
+  11:[
+    {name:'Λαβράκι',     emoji:'🐟', bait:'σαρδέλα, τεχνητά',            rating:'peak'},
+    {name:'Σαργός',      emoji:'🐠', bait:'πεταλίδες, καβούρι',         rating:'peak'},
+    {name:'Μελανούρι',   emoji:'🐟', bait:'καραβίδα, γαρίδα',           rating:'peak'},
+    {name:'Τσιπούρα',    emoji:'🐟', bait:'γαρίδα, μύδι',                rating:'active'},
+    {name:'Λιθρίνι',     emoji:'🐟', bait:'γαρίδα, καλαμάρι',           rating:'low'}
+  ],
+  12:[
+    {name:'Λαβράκι',     emoji:'🐟', bait:'σαρδέλα, γαρίδα',             rating:'peak'},
+    {name:'Σαργός',      emoji:'🐠', bait:'πεταλίδες, καβούρι',         rating:'peak'},
+    {name:'Μελανούρι',   emoji:'🐟', bait:'καραβίδα, γαρίδα',           rating:'peak'},
+    {name:'Σπάρος',      emoji:'🐠', bait:'σκουλήκι',                     rating:'active'}
+  ]
+};
+
+const RATING_LABELS = {
+  peak:   'ΑΙΧΜΗ ΕΠΟΧΗΣ',
+  active: 'ΕΝΕΡΓΑ',
+  low:    'ΛΙΓΑ'
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   WEATHER API — Open-Meteo (free, no key)
+═══════════════════════════════════════════════════════════════ */
+const WMO = {
+  0:['Καθαρός ουρανός','☀️'], 1:['Σχεδόν καθαρός','🌤️'],
+  2:['Μερικώς νεφελώδης','⛅'], 3:['Συννεφιά','☁️'],
+  45:['Ομίχλη','🌫️'], 48:['Παγωμένη ομίχλη','🌫️'],
+  51:['Ψιχάλα','🌦️'], 53:['Μέτρια ψιχάλα','🌦️'], 55:['Πυκνή ψιχάλα','🌧️'],
+  61:['Ελαφριά βροχή','🌧️'], 63:['Μέτρια βροχή','🌧️'], 65:['Δυνατή βροχή','🌧️'],
+  71:['Ελαφρύ χιόνι','🌨️'], 73:['Μέτριο χιόνι','🌨️'], 75:['Δυνατό χιόνι','❄️'],
+  80:['Σύντομη βροχή','🌦️'], 81:['Μέτριες μπόρες','🌧️'], 82:['Δυνατές μπόρες','⛈️'],
+  95:['Καταιγίδα','⛈️'],   96:['Καταιγίδα + χαλάζι','⛈️'], 99:['Σφοδρή καταιγίδα','⛈️']
+};
+const wmoInfo = code => WMO[code] || ['—','🌥️'];
+
+/* Compass direction in Greek (8-point) */
+function compassGr(deg){
+  if (deg === undefined || deg === null || isNaN(deg)) return '—';
+  const dirs = ['Β','ΒΑ','Α','ΝΑ','Ν','ΝΔ','Δ','ΒΔ'];
+  return dirs[Math.round(((deg%360)/45)) % 8];
+}
+function compassEnglishGr(deg){
+  if (deg === undefined || deg === null || isNaN(deg)) return '—';
+  const dirs = ['Βόρειος','Βορειοανατολικός','Ανατολικός','Νοτιοανατολικός',
+                'Νότιος','Νοτιοδυτικός','Δυτικός','Βορειοδυτικός'];
+  return dirs[Math.round(((deg%360)/45)) % 8];
+}
+/* Beaufort from km/h */
+function beaufort(kmh){
+  if (kmh < 1)   return 0;
+  if (kmh < 6)   return 1;
+  if (kmh < 12)  return 2;
+  if (kmh < 20)  return 3;
+  if (kmh < 29)  return 4;
+  if (kmh < 39)  return 5;
+  if (kmh < 50)  return 6;
+  if (kmh < 62)  return 7;
+  if (kmh < 75)  return 8;
+  if (kmh < 89)  return 9;
+  if (kmh < 103) return 10;
+  if (kmh < 118) return 11;
+  return 12;
+}
+
+async function fetchWeather(lat,lng){
+  const params = new URLSearchParams({
+    latitude:lat, longitude:lng,
+    current:'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m',
+    hourly:'temperature_2m,precipitation_probability,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m',
+    daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant,sunrise,sunset',
+    timezone:'auto',
+    past_hours:6,
+    forecast_days:7,
+    wind_speed_unit:'kmh'
+  });
+  const r = await fetch('https://api.open-meteo.com/v1/forecast?' + params);
+  if (!r.ok) throw new Error('Weather API error');
+  return await r.json();
+}
+
+async function fetchMarine(lat,lng){
+  const params = new URLSearchParams({
+    latitude:lat, longitude:lng,
+    current:'wave_height,wave_direction,wave_period,sea_surface_temperature',
+    hourly:'wave_height,wave_direction,wave_period,sea_surface_temperature',
+    daily:'wave_height_max,wave_direction_dominant,wave_period_max',
+    timezone:'auto',
+    forecast_days:7
+  });
+  try {
+    const r = await fetch('https://marine-api.open-meteo.com/v1/marine?' + params);
+    if (!r.ok) throw new Error('Marine API error');
+    return await r.json();
+  } catch(e){
+    console.warn('Marine API failed', e);
+    return null;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RENDERING
+═══════════════════════════════════════════════════════════════ */
+
+/* Today tab */
+function renderToday(){
+  const now = new Date();
+  const lat = state.loc.lat, lng = state.loc.lng;
+
+  /* Hero */
+  document.getElementById('hero-date').textContent = fmtDate(now).toUpperCase();
+  const rating = rateDay(now,lat,lng);
+  const heroR = document.getElementById('hero-rating');
+  heroR.textContent = rating.label.toUpperCase();
+  heroR.className = 'rating-value ' + rating.level;
+
+  const stars = document.getElementById('hero-stars');
+  let starHtml = '';
+  for (let i = 0; i < 4; i++){
+    starHtml += i < rating.stars ? '★' : '<span class="empty">★</span>';
+  }
+  stars.innerHTML = starHtml;
+
+  // Moon visual: shadow position based on phase
+  const phaseInfo = moonPhaseInfo(rating.phase);
+  document.getElementById('moon-phase-name').textContent = phaseInfo.name;
+  document.getElementById('moon-illum').innerHTML = Math.round(rating.illum * 100) + '<small>%</small>';
+  // Move shadow horizontally based on phase
+  // phase 0 = new (shadow centered) → shift much. phase 0.5 = full (shadow off-screen)
+  const moonShadow = document.getElementById('moon-shadow');
+  // Full shadow is essentially the moon eclipsed; at full moon shadow is gone
+  // Simple approx: shadow x-offset = cos(phase * 2π) * size
+  const shift = Math.cos(rating.phase * 2 * Math.PI) * 90;  // in % terms vs base position
+  moonShadow.style.transform = `translateX(${shift}%)`;
+
+  /* Sun & moon times */
+  const sunT = getSunTimes(now,lat,lng);
+  const moonT = getMoonTimes(now,lat,lng);
+  document.getElementById('sun-rise').textContent = fmtTime(sunT.sunrise);
+  document.getElementById('sun-set').textContent  = fmtTime(sunT.sunset);
+  document.getElementById('moon-rise').textContent = fmtTime(moonT.rise);
+  document.getElementById('moon-set').textContent  = fmtTime(moonT.set);
+
+  /* Periods */
+  const periods = getSolunarPeriods(now,lat,lng);
+  const periodsEl = document.getElementById('periods-list');
+  if (!periods.length){
+    periodsEl.innerHTML = '<div class="loading">Δεν βρέθηκαν περίοδοι</div>';
+  } else {
+    let html = '';
+    for (const p of periods){
+      const t = periodTimes(p);
+      const isMajor = p.type === 'major';
+      html +=
+        '<div class="period-row '+p.type+'">' +
+          '<div class="period-icon">'+(isMajor?'◉':'◎')+'</div>' +
+          '<div class="period-info">' +
+            '<div class="period-type">'+(isMajor?'Μεγάλη περίοδος':'Μικρή περίοδος')+'</div>' +
+            '<div class="period-time">'+fmtTime(t.start)+' — '+fmtTime(t.end)+'</div>' +
+          '</div>' +
+          '<div class="period-duration">'+(p.durationMin)+'<br>λεπτά</div>' +
+        '</div>';
+    }
+    periodsEl.innerHTML = html;
+  }
+}
+
+/* Wind for shore — verdict: onshore (good) / offshore (bad) / mid */
+/* Simplified: in the absence of shore orientation, we describe absolute direction
+   and give general advice for typical Saronic east-facing shores. */
+function shoreWindVerdict(deg, speed){
+  if (deg == null) return {tag:'mid', label:'—', explain:''};
+  // Beaufort > 5 = too strong regardless
+  const bf = beaufort(speed);
+  if (bf >= 6) return {tag:'bad', label:'Πολύ δυνατός',
+    explain:'Πάνω από 6 μποφόρ. Δύσκολο ψάρεμα από ξηρά, κύμα και θολά νερά.'};
+  if (bf <= 1) return {tag:'mid', label:'Άπνοια',
+    explain:'Σχεδόν άπνοια. Νερά ήρεμα — καλά για βλέμμα μέσα στο νερό αλά τα ψάρια συχνά νωθρά.'};
+  // East-facing shore (Σαρωνικός): East/SE/NE = onshore, West/SW/NW = offshore
+  const dirIdx = Math.round(((deg%360)/45)) % 8;
+  // 0=N, 1=NE, 2=E, 3=SE, 4=S, 5=SW, 6=W, 7=NW
+  if (dirIdx === 1 || dirIdx === 2 || dirIdx === 3){
+    return {tag:'good', label:'Προς ακτή',
+      explain:'Άνεμος φέρνει νερό και τροφή προς την ακτή — τα ψάρια έρχονται κοντά. Πολύ ευνοϊκό για παράκτιο.'};
+  } else if (dirIdx === 5 || dirIdx === 6 || dirIdx === 7){
+    return {tag:'bad', label:'Από ακτή',
+      explain:'Άνεμος ωθεί νερό μακριά από την ακτή — τα ψάρια απομακρύνονται σε βαθύτερα. Δύσκολο για παράκτιο.'};
+  } else {
+    return {tag:'mid', label:'Παράλληλος',
+      explain:'Άνεμος παράλληλος στην ακτή — μέτριες συνθήκες, εξαρτάται από τη συγκεκριμένη θέση.'};
+  }
+}
+
+function waveVerdict(h){
+  if (h == null) return {tag:'mid', label:'—', desc:''};
+  if (h < 0.3) return {tag:'good', label:'Ήρεμη',  desc:'Νερά διαυγή, ιδανικά'};
+  if (h < 0.7) return {tag:'good', label:'Ελαφρύς κυματισμός', desc:'Ελαφρύ ρεύμα, καλά για ψάρεμα'};
+  if (h < 1.2) return {tag:'mid',  label:'Μέτριος κυματισμός', desc:'Νερά αρχίζουν να θολώνουν'};
+  if (h < 2.0) return {tag:'bad',  label:'Έντονος κυματισμός', desc:'Δύσκολες συνθήκες, νερά θολά'};
+                return {tag:'bad', label:'Επικίνδυνα κύματα',  desc:'Αποφυγή ακτής'};
+}
+
+/* Render shore conditions card on today tab */
+function renderShoreCard(){
+  const c = document.getElementById('shore-card');
+  if (!state.weather){
+    c.innerHTML = '<div style="padding:22px 18px;text-align:center;font-family:var(--body);font-style:italic;color:var(--cream-soft);font-size:13px;line-height:1.6;">Χωρίς δεδομένα καιρού.<br><span style="color:var(--muted);font-size:12px;">Πάτησε ↻ πάνω δεξιά όταν έχεις ίντερνετ.</span></div>';
+    return;
+  }
+  const cur = state.weather.current;
+  const windDeg = cur.wind_direction_10m;
+  const windKmh = cur.wind_speed_10m;
+  const gusts = cur.wind_gusts_10m;
+  const waveH = state.marine ? state.marine.current?.wave_height : null;
+  const seaT = state.marine ? state.marine.current?.sea_surface_temperature : null;
+
+  const wv = shoreWindVerdict(windDeg, windKmh);
+  const av = waveVerdict(waveH);
+
+  // Overall verdict
+  let verdict = 'good';
+  let verdictText = 'Καλές συνθήκες για παράκτιο ψάρεμα.';
+  if (wv.tag === 'bad' || av.tag === 'bad'){
+    verdict = 'bad';
+    verdictText = 'Δύσκολες συνθήκες — καλύτερα να αναβληθεί.';
+  } else if (wv.tag === 'mid' || av.tag === 'mid'){
+    verdict = 'mid';
+    verdictText = 'Συνθήκες μέτριες — εξαρτάται από τη θέση.';
+  }
+
+  c.innerHTML =
+    '<div class="shore-row">' +
+      '<div class="shore-icon">💨</div>' +
+      '<div class="shore-info">' +
+        '<div class="shore-label">Άνεμος</div>' +
+        '<div class="shore-value">'+Math.round(windKmh)+' km/h <span style="color:var(--muted);font-size:13px;">'+compassGr(windDeg)+' · '+beaufort(windKmh)+' bf</span></div>' +
+      '</div>' +
+      '<div class="shore-tag '+wv.tag+'">'+wv.label+'</div>' +
+    '</div>' +
+    (gusts != null && gusts > windKmh + 5 ?
+      '<div class="shore-row">' +
+        '<div class="shore-icon">⚠️</div>' +
+        '<div class="shore-info">' +
+          '<div class="shore-label">Ριπές</div>' +
+          '<div class="shore-value">έως '+Math.round(gusts)+' km/h</div>' +
+        '</div>' +
+      '</div>'
+    : '') +
+    (waveH != null ?
+      '<div class="shore-row">' +
+        '<div class="shore-icon">🌊</div>' +
+        '<div class="shore-info">' +
+          '<div class="shore-label">Κυματισμός</div>' +
+          '<div class="shore-value">'+(waveH.toFixed(1))+' m <span style="color:var(--muted);font-size:13px;">'+av.desc+'</span></div>' +
+        '</div>' +
+        '<div class="shore-tag '+av.tag+'">'+av.label+'</div>' +
+      '</div>'
+    : '') +
+    (seaT != null ?
+      '<div class="shore-row">' +
+        '<div class="shore-icon">🌡️</div>' +
+        '<div class="shore-info">' +
+          '<div class="shore-label">Θερμοκρασία θάλασσας</div>' +
+          '<div class="shore-value">'+seaT.toFixed(1)+'°C</div>' +
+        '</div>' +
+      '</div>'
+    : '') +
+    '<div class="shore-row verdict '+verdict+'">' +
+      '<div class="verdict-text">'+verdictText+'</div>' +
+    '</div>';
+}
+
+/* Barometric card with full explainer */
+function renderBaro(){
+  const c = document.getElementById('baro-card');
+  if (!state.weather){
+    c.innerHTML =
+      '<div style="padding:18px 4px 14px;text-align:center;font-family:var(--body);font-style:italic;color:var(--cream-soft);font-size:13px;line-height:1.6;">Χωρίς δεδομένα πίεσης.<br><span style="color:var(--muted);font-size:12px;">Δες παρακάτω πώς επηρεάζει το ψάρεμα.</span></div>' +
+      '<div class="baro-explainer" style="margin-top:0;">' +
+        '<div class="baro-ex-title">Πώς επηρεάζει το ψάρεμα</div>' +
+        '<div class="baro-ex-row down"><div class="baro-ex-icon">↘</div><div class="baro-ex-text"><b>Πέφτει η πίεση:</b> Τα ψάρια αισθάνονται την αλλαγή στο νερό και τσιμπάνε έντονα 6-12 ώρες πριν από κακοκαιρία. Η <b>καλύτερη φάση</b>.</div></div>' +
+        '<div class="baro-ex-row ideal"><div class="baro-ex-icon">◆</div><div class="baro-ex-text"><b>Ιδανικό εύρος: 1013–1023 hPa.</b> Ψάρια ενεργά, καλή ορατότητα, σταθερές συνθήκες.</div></div>' +
+        '<div class="baro-ex-row up"><div class="baro-ex-icon">↗</div><div class="baro-ex-text"><b>Ανεβαίνει η πίεση:</b> Μετά από κακοκαιρία, τα ψάρια χρειάζονται 12-24 ώρες να συνέλθουν. Νωθρά, σε βαθύτερα νερά.</div></div>' +
+        '<div class="baro-ex-row steady"><div class="baro-ex-icon">→</div><div class="baro-ex-text"><b>Σταθερή πίεση:</b> Φυσιολογική δραστηριότητα. Το solunar μετράει περισσότερο.</div></div>' +
+        '<div class="baro-ex-row up"><div class="baro-ex-icon">↑↑</div><div class="baro-ex-text"><b>Πολύ υψηλή ( &gt; 1025 hPa):</b> Σταθερός καιρός, αλλά ψάρια νωθρά και κρύβονται σε βαθύτερα. Δοκίμασε αυγή/σούρουπο.</div></div>' +
+        '<div class="baro-ex-row down"><div class="baro-ex-icon">↓↓</div><div class="baro-ex-text"><b>Πολύ χαμηλή ( &lt; 1005 hPa):</b> Καταιγίδα έρχεται. Πριν από αυτή = εξαιρετικό. Κατά τη διάρκεια = επικίνδυνο για παράκτιο.</div></div>' +
+      '</div>';
+    return;
+  }
+  const cur = state.weather.current;
+  const press = cur.pressure_msl; // hPa
+  const hourly = state.weather.hourly;
+  // Compute trend from past 3 hours
+  const now = new Date(state.weather.current.time);
+  let trendDelta = 0;
+  if (hourly && hourly.time && hourly.pressure_msl){
+    // find current hour idx
+    let curIdx = -1;
+    for (let i = 0; i < hourly.time.length; i++){
+      const t = new Date(hourly.time[i]);
+      if (Math.abs(t - now) < 90 * 60000){
+        curIdx = i; break;
+      }
+    }
+    if (curIdx >= 3){
+      trendDelta = hourly.pressure_msl[curIdx] - hourly.pressure_msl[curIdx-3];
+    }
+  }
+  let trendClass = 'steady', trendLabel = 'Σταθερό', trendArrow = '→';
+  if (trendDelta > 1.5){trendClass='up'; trendLabel='Ανεβαίνει'; trendArrow='↗';}
+  else if (trendDelta < -1.5){trendClass='down'; trendLabel='Πέφτει'; trendArrow='↘';}
+  else if (trendDelta > 0.5){trendClass='up'; trendLabel='Ελαφρώς ανέβεση'; trendArrow='↗';}
+  else if (trendDelta < -0.5){trendClass='down'; trendLabel='Ελαφρώς πέφτει'; trendArrow='↘';}
+
+  // Status interpretation for fishing
+  let statusText;
+  if (trendDelta < -1.5){
+    statusText = 'Άριστο! Όταν η πίεση πέφτει γρήγορα τα ψάρια τσιμπάνε σαν τρελά πριν από αλλαγή καιρού.';
+  } else if (trendDelta < -0.5){
+    statusText = 'Καλό. Πτώση πίεσης — τα ψάρια αρχίζουν να ενεργοποιούνται.';
+  } else if (trendDelta > 1.5){
+    statusText = 'Δύσκολο. Ανερχόμενη πίεση μετά από κακοκαιρία — τα ψάρια ακόμα νωθρά.';
+  } else if (press > 1025){
+    statusText = 'Υψηλή πίεση, καιρός σταθερός — ψάρια πιο νωθρά, πάνε σε βαθύτερα.';
+  } else if (press < 1005){
+    statusText = 'Πολύ χαμηλή πίεση — πιθανή κακοκαιρία, πιο πολύ από καλό για ψάρεμα είναι κακοκαιρία.';
+  } else {
+    statusText = 'Σταθερή πίεση σε καλό εύρος — φυσιολογική δραστηριότητα.';
+  }
+
+  // Pointer position on scale (980-1040 range)
+  const minP = 990, maxP = 1035;
+  let pointerPct = ((press - minP) / (maxP - minP)) * 100;
+  pointerPct = Math.max(2, Math.min(98, pointerPct));
+
+  c.innerHTML =
+    '<div class="baro-main">' +
+      '<div class="baro-value">'+press.toFixed(1)+'<small>hPa</small></div>' +
+      '<div class="baro-trend-block">' +
+        '<div class="baro-trend '+trendClass+'">'+trendArrow+' '+trendLabel+
+          (Math.abs(trendDelta) > 0.3 ? ' '+(trendDelta > 0 ? '+' : '')+trendDelta.toFixed(1)+' / 3ω' : '')+
+        '</div>' +
+        '<div class="baro-status">'+statusText+'</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="baro-scale-wrap">' +
+      '<div class="baro-scale-labels"><span>990</span><span>1010</span><span>1020</span><span>1035</span></div>' +
+      '<div class="baro-scale">' +
+        '<div class="baro-pointer" style="left:'+pointerPct+'%"></div>' +
+        '<div class="baro-ideal-tag">ιδανικό</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="baro-explainer">' +
+      '<div class="baro-ex-title">Πώς επηρεάζει το ψάρεμα</div>' +
+
+      '<div class="baro-ex-row down">' +
+        '<div class="baro-ex-icon">↘</div>' +
+        '<div class="baro-ex-text"><b>Πέφτει η πίεση:</b> Τα ψάρια αισθάνονται την αλλαγή στο νερό και τσιμπάνε έντονα 6-12 ώρες πριν από κακοκαιρία. Η <b>καλύτερη φάση</b>.</div>' +
+      '</div>' +
+
+      '<div class="baro-ex-row ideal">' +
+        '<div class="baro-ex-icon">◆</div>' +
+        '<div class="baro-ex-text"><b>Ιδανικό εύρος: 1013–1023 hPa.</b> Ψάρια ενεργά, καλή ορατότητα, σταθερές συνθήκες.</div>' +
+      '</div>' +
+
+      '<div class="baro-ex-row up">' +
+        '<div class="baro-ex-icon">↗</div>' +
+        '<div class="baro-ex-text"><b>Ανεβαίνει η πίεση:</b> Μετά από κακοκαιρία, τα ψάρια χρειάζονται 12-24 ώρες να συνέλθουν. Νωθρά, σε βαθύτερα νερά.</div>' +
+      '</div>' +
+
+      '<div class="baro-ex-row steady">' +
+        '<div class="baro-ex-icon">→</div>' +
+        '<div class="baro-ex-text"><b>Σταθερή πίεση:</b> Φυσιολογική δραστηριότητα. Το solunar μετράει περισσότερο.</div>' +
+      '</div>' +
+
+      '<div class="baro-ex-row up">' +
+        '<div class="baro-ex-icon">↑↑</div>' +
+        '<div class="baro-ex-text"><b>Πολύ υψηλή ( &gt; 1025 hPa):</b> Σταθερός καιρός, αλλά ψάρια νωθρά και κρύβονται σε βαθύτερα. Δοκίμασε αυγή/σούρουπο.</div>' +
+      '</div>' +
+
+      '<div class="baro-ex-row down">' +
+        '<div class="baro-ex-icon">↓↓</div>' +
+        '<div class="baro-ex-text"><b>Πολύ χαμηλή ( &lt; 1005 hPa):</b> Καταιγίδα έρχεται. Πριν από αυτή = εξαιρετικό. Κατά τη διάρκεια = επικίνδυνο για παράκτιο.</div>' +
+      '</div>' +
+
+    '</div>';
+}
+
+/* Calendar tab */
+function renderCalendar(){
+  const cm = state.calMonth;
+  document.getElementById('cal-month').innerHTML =
+    MONTHS[cm.getMonth()] + ' <small>'+cm.getFullYear()+'</small>';
+  const first = new Date(cm.getFullYear(), cm.getMonth(), 1);
+  const last = new Date(cm.getFullYear(), cm.getMonth()+1, 0);
+  const startDow = (first.getDay() + 6) % 7;  // Mon=0
+  const lat = state.loc.lat, lng = state.loc.lng;
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  let html = '';
+  for (let i = 0; i < startDow; i++) html += '<div class="cal-day empty"></div>';
+  for (let d = 1; d <= last.getDate(); d++){
+    const dt = new Date(cm.getFullYear(), cm.getMonth(), d);
+    const r = rateDay(dt,lat,lng);
+    const m = moonPhaseInfo(r.phase);
+    const isToday = dt.getTime() === today.getTime();
+    html += '<div class="cal-day '+r.level+(isToday?' today':'')+'" data-day="'+d+'">' +
+              '<div class="cal-day-num">'+d+'</div>' +
+              '<div class="cal-day-moon">'+m.emoji+'</div>' +
+              '<div class="cal-day-dot"></div>' +
+            '</div>';
+  }
+  document.getElementById('cal-grid').innerHTML = html;
+
+  // Bind day click
+  document.querySelectorAll('#cal-grid .cal-day:not(.empty)').forEach(el => {
+    el.addEventListener('click', () => {
+      const d = parseInt(el.dataset.day, 10);
+      openDayModal(new Date(cm.getFullYear(), cm.getMonth(), d));
+    });
+  });
+}
+
+function openDayModal(date){
+  const lat = state.loc.lat, lng = state.loc.lng;
+  const r = rateDay(date,lat,lng);
+  const m = moonPhaseInfo(r.phase);
+  const sun = getSunTimes(date,lat,lng);
+  const moonT = getMoonTimes(date,lat,lng);
+  const periods = getSolunarPeriods(date,lat,lng);
+  let starHtml = '';
+  for (let i = 0; i < 4; i++){
+    starHtml += i < r.stars ? '★' : '<span class="empty">★</span>';
+  }
+  let periodsHtml = '';
+  for (const p of periods){
+    const t = periodTimes(p);
+    const isMajor = p.type === 'major';
+    periodsHtml +=
+      '<div class="period-row '+p.type+'">' +
+        '<div class="period-icon">'+(isMajor?'◉':'◎')+'</div>' +
+        '<div class="period-info">' +
+          '<div class="period-type">'+(isMajor?'Μεγάλη':'Μικρή')+' · '+p.label+'</div>' +
+          '<div class="period-time">'+fmtTime(t.start)+' — '+fmtTime(t.end)+'</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  const body = document.getElementById('modal-body');
+  body.innerHTML =
+    '<div class="modal-date">'+fmtDate(date).toUpperCase()+'</div>' +
+    '<div class="modal-title" style="color:var(--'+r.level+');">'+r.label+'</div>' +
+    '<div class="rating-stars" style="margin-bottom:18px;color:var(--gold);font-size:18px;letter-spacing:4px;">'+starHtml+'</div>' +
+
+    '<div class="card" style="padding:14px 16px;margin-bottom:14px;">' +
+      '<div style="display:flex;align-items:center;gap:14px;">' +
+        '<div style="font-size:42px;">'+m.emoji+'</div>' +
+        '<div>' +
+          '<div style="font-family:var(--display);font-size:18px;color:var(--cream);">'+m.name+'</div>' +
+          '<div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:2px;">'+Math.round(r.illum*100)+'% φωτισμός</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="card periods-card" style="margin-bottom:14px;">' +
+      periodsHtml +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="times-grid">' +
+        '<div class="time-cell"><span class="time-cell-icon">🌅</span><div class="time-cell-label">Ανατολή</div><div class="time-cell-value">'+fmtTime(sun.sunrise)+'</div></div>' +
+        '<div class="time-cell"><span class="time-cell-icon">🌇</span><div class="time-cell-label">Δύση</div><div class="time-cell-value">'+fmtTime(sun.sunset)+'</div></div>' +
+        '<div class="time-cell"><span class="time-cell-icon">🌔</span><div class="time-cell-label">Ανατ. φεγγ.</div><div class="time-cell-value">'+fmtTime(moonT.rise)+'</div></div>' +
+        '<div class="time-cell"><span class="time-cell-icon">🌒</span><div class="time-cell-label">Δύση φεγγ.</div><div class="time-cell-value">'+fmtTime(moonT.set)+'</div></div>' +
+      '</div>' +
+    '</div>';
+
+  document.getElementById('modal-backdrop').classList.add('active');
+}
+
+/* Weather tab */
+function renderWeatherTab(){
+  // Location card
+  document.getElementById('loc-name').textContent = state.loc.name || 'Άγνωστη θέση';
+  document.getElementById('loc-coords').textContent =
+    state.loc.lat.toFixed(4)+'° N · '+state.loc.lng.toFixed(4)+'° E';
+
+  const cc = document.getElementById('current-card');
+  if (!state.weather){
+    cc.innerHTML = '<div style="padding:24px 18px;text-align:center;font-family:var(--body);font-style:italic;color:var(--cream-soft);font-size:14px;line-height:1.6;">Χωρίς δεδομένα καιρού.<br><span style="color:var(--muted);font-size:12px;">Έλεγξε σύνδεση και πάτησε ↻ πάνω δεξιά.</span></div>';
+    document.getElementById('hourly-strip').innerHTML = '';
+    document.getElementById('wind-card').innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);font-size:12px;font-style:italic;">—</div>';
+    document.getElementById('sea-card').innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);font-size:12px;font-style:italic;">—</div>';
+    document.getElementById('daily-card').innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);font-size:12px;font-style:italic;">—</div>';
+    // still show fish in season (static data)
+    renderFishInSeason();
+    return;
+  }
+  const cur = state.weather.current;
+  const [wname, wicon] = wmoInfo(cur.weather_code);
+
+  cc.innerHTML =
+    '<div class="current-temp-row">' +
+      '<div class="current-icon">'+wicon+'</div>' +
+      '<div>' +
+        '<div class="current-temp">'+Math.round(cur.temperature_2m)+'<small>°</small></div>' +
+        '<div class="current-meta">'+wname+' · αίσθηση '+Math.round(cur.apparent_temperature)+'°</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="current-stats">' +
+      '<div><div class="cs-label">Άνεμος</div><div class="cs-value">'+Math.round(cur.wind_speed_10m)+' km/h <span style="font-size:13px;color:var(--muted);">'+compassGr(cur.wind_direction_10m)+'</span></div></div>' +
+      '<div><div class="cs-label">Υγρασία</div><div class="cs-value">'+Math.round(cur.relative_humidity_2m)+'%</div></div>' +
+      '<div><div class="cs-label">Συννεφιά</div><div class="cs-value">'+Math.round(cur.cloud_cover)+'%</div></div>' +
+      '<div><div class="cs-label">Πίεση</div><div class="cs-value">'+Math.round(cur.pressure_msl)+' hPa</div></div>' +
+    '</div>';
+
+  /* Hourly */
+  const hStrip = document.getElementById('hourly-strip');
+  if (state.weather.hourly){
+    const h = state.weather.hourly;
+    const now = new Date();
+    let html = '';
+    let added = 0;
+    for (let i = 0; i < h.time.length && added < 24; i++){
+      const t = new Date(h.time[i]);
+      if (t < now) continue;
+      const [hn, hi] = wmoInfo(h.weather_code[i]);
+      html +=
+        '<div class="hour-card">' +
+          '<div class="hour-time">'+fmtTime(t)+'</div>' +
+          '<div class="hour-icon">'+hi+'</div>' +
+          '<div class="hour-temp">'+Math.round(h.temperature_2m[i])+'°</div>' +
+          '<div class="hour-wind">'+Math.round(h.wind_speed_10m[i])+' km/h</div>' +
+        '</div>';
+      added++;
+    }
+    hStrip.innerHTML = html;
+  }
+
+  /* Wind compass */
+  const wc = document.getElementById('wind-card');
+  const windV = shoreWindVerdict(cur.wind_direction_10m, cur.wind_speed_10m);
+  const arrowAngle = (cur.wind_direction_10m || 0) + 180;  // arrow points where wind goes TO
+  wc.innerHTML =
+    '<div class="compass-row">' +
+      '<div class="compass">' +
+        '<div class="compass-mark n">Β</div>' +
+        '<div class="compass-mark e">Α</div>' +
+        '<div class="compass-mark s">Ν</div>' +
+        '<div class="compass-mark w">Δ</div>' +
+        '<div class="compass-arrow" style="transform:translateY(0) rotate('+arrowAngle+'deg);"></div>' +
+        '<div class="compass-center"></div>' +
+      '</div>' +
+      '<div class="wind-info">' +
+        '<div class="wind-speed">'+Math.round(cur.wind_speed_10m)+'<small>km/h</small></div>' +
+        '<div class="wind-dir">'+compassEnglishGr(cur.wind_direction_10m)+' · '+beaufort(cur.wind_speed_10m)+' bf</div>' +
+        '<div class="wind-tag '+windV.tag+'">'+windV.label+'</div>' +
+      '</div>' +
+    '</div>' +
+    (windV.explain ? '<div class="wind-explain">'+windV.explain+'</div>' : '');
+
+  /* Sea card */
+  const sc = document.getElementById('sea-card');
+  if (state.marine && state.marine.current){
+    const m = state.marine.current;
+    const av = waveVerdict(m.wave_height);
+    sc.innerHTML =
+      '<div class="sea-grid">' +
+        '<div class="sea-cell"><span class="sea-cell-icon">🌊</span><div class="sea-cell-label">Ύψος κύματος</div><div class="sea-cell-value">'+(m.wave_height!=null?m.wave_height.toFixed(1)+'<small>m</small>':'—')+'</div></div>' +
+        '<div class="sea-cell"><span class="sea-cell-icon">🧭</span><div class="sea-cell-label">Διεύθ. κύματος</div><div class="sea-cell-value">'+compassGr(m.wave_direction)+'</div></div>' +
+        '<div class="sea-cell"><span class="sea-cell-icon">⏱️</span><div class="sea-cell-label">Περίοδος</div><div class="sea-cell-value">'+(m.wave_period!=null?m.wave_period.toFixed(1)+'<small>s</small>':'—')+'</div></div>' +
+        '<div class="sea-cell"><span class="sea-cell-icon">🌡️</span><div class="sea-cell-label">Θερμ. θάλασσας</div><div class="sea-cell-value">'+(m.sea_surface_temperature!=null?m.sea_surface_temperature.toFixed(1)+'<small>°C</small>':'—')+'</div></div>' +
+      '</div>' +
+      (av.label !== '—' ? '<div style="padding:14px 16px;border-top:1px solid var(--line);font-family:var(--body);font-style:italic;font-size:13px;color:var(--cream-soft);">'+av.label+' — '+av.desc+'</div>' : '');
+  } else {
+    sc.innerHTML = '<div class="loading" style="font-size:12px;">Δεν φόρτωσε η θαλάσσια πρόγνωση</div>';
+  }
+
+  /* Daily */
+  const dc = document.getElementById('daily-card');
+  if (state.weather.daily){
+    const d = state.weather.daily;
+    let html = '';
+    for (let i = 0; i < d.time.length; i++){
+      const dt = new Date(d.time[i] + 'T12:00');
+      const r = rateDay(dt, state.loc.lat, state.loc.lng);
+      const [wname, wicon] = wmoInfo(d.weather_code[i]);
+      const isToday = i === 0;
+      html +=
+        '<div class="daily-row">' +
+          '<div class="daily-name">'+(isToday?'Σήμερα':WEEKDAYS_SHORT[dt.getDay()])+'<small>'+dt.getDate()+'/'+(dt.getMonth()+1)+'</small></div>' +
+          '<div class="daily-icon">'+wicon+'</div>' +
+          '<div class="daily-rating '+r.level+'">'+r.label+'</div>' +
+          '<div class="daily-temps"><span class="high">'+Math.round(d.temperature_2m_max[i])+'°</span><span class="low">'+Math.round(d.temperature_2m_min[i])+'°</span></div>' +
+        '</div>';
+    }
+    dc.innerHTML = html;
+  }
+
+  /* Fish in season */
+  renderFishInSeason();
+}
+
+function renderFishInSeason(){
+  const fc = document.getElementById('fish-card');
+  if (!fc) return;
+  const month = (new Date()).getMonth() + 1;
+  const fish = FISH_BY_MONTH[month] || [];
+  let fishHtml = '';
+  for (const f of fish){
+    fishHtml +=
+      '<div class="fish-row">' +
+        '<div class="fish-emoji">'+f.emoji+'</div>' +
+        '<div class="fish-info">' +
+          '<div class="fish-name">'+f.name+'</div>' +
+          '<div class="fish-bait">δόλωμα: '+f.bait+'</div>' +
+        '</div>' +
+        '<div class="fish-rating '+f.rating+'">'+RATING_LABELS[f.rating]+'</div>' +
+      '</div>';
+  }
+  fc.innerHTML = fishHtml || '<div class="loading">—</div>';
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LOG TAB
+═══════════════════════════════════════════════════════════════ */
+function renderLog(){
+  const list = document.getElementById('log-list');
+  if (!state.log.length){
+    list.innerHTML =
+      '<div class="log-empty">' +
+        '<div class="log-empty-icon">🎣</div>' +
+        '<div class="log-empty-text">Δεν έχεις καμία καταχώρηση ακόμα.<br>Κράτα ιστορικό από τα πιάσιματά σου<br>για να μάθετε με την παρέα<br>τι δουλεύει σε ποιες συνθήκες.</div>' +
+      '</div>';
+    return;
+  }
+  let html = '';
+  // sort by date desc
+  const sorted = [...state.log].sort((a,b) => b.timestamp - a.timestamp);
+  for (const e of sorted){
+    const dt = new Date(e.timestamp);
+    html +=
+      '<div class="log-entry">' +
+        '<button class="log-entry-del" data-id="'+e.id+'">✕</button>' +
+        '<div class="log-entry-date">'+fmtDate(dt)+' · '+fmtTime(dt)+'</div>' +
+        '<div class="log-entry-fish">'+(e.fish || 'Ψάρεμα')+(e.size?' <span style="font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:400;">· '+e.size+'</span>':'')+'</div>' +
+        (e.location ? '<div class="log-entry-meta">📍 '+e.location+'</div>' : '') +
+        (e.bait ? '<div class="log-entry-meta">🪱 δόλωμα: '+e.bait+'</div>' : '') +
+        (e.notes ? '<div class="log-entry-meta">'+escapeHtml(e.notes)+'</div>' : '') +
+        (e.conditions ? '<div class="log-entry-conditions">'+escapeHtml(e.conditions)+'</div>' : '') +
+      '</div>';
+  }
+  list.innerHTML = html;
+
+  // delete handlers
+  list.querySelectorAll('.log-entry-del').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const id = btn.dataset.id;
+      if (confirm('Διαγραφή καταχώρησης;')){
+        state.log = state.log.filter(x => x.id !== id);
+        saveLog();
+        renderLog();
+      }
+    });
+  });
+}
+
+function showLogForm(){
+  const wrap = document.getElementById('log-form-wrap');
+  const now = new Date();
+  // Build conditions string from current state
+  let condStr = '';
+  if (state.weather){
+    const c = state.weather.current;
+    const r = rateDay(new Date(), state.loc.lat, state.loc.lng);
+    condStr = r.label + ' · ' + Math.round(c.temperature_2m) + '°C · ' +
+              compassGr(c.wind_direction_10m) + ' ' + Math.round(c.wind_speed_10m) + 'km/h · ' +
+              Math.round(c.pressure_msl) + ' hPa';
+  }
+  wrap.innerHTML =
+    '<div class="log-form">' +
+      '<div class="form-group">' +
+        '<label class="form-label">Ψάρι</label>' +
+        '<input class="form-input" id="lf-fish" placeholder="π.χ. Τσιπούρα, Σαργός…" />' +
+      '</div>' +
+      '<div class="form-row">' +
+        '<div class="form-group">' +
+          '<label class="form-label">Μέγεθος / Πλήθος</label>' +
+          '<input class="form-input" id="lf-size" placeholder="π.χ. 1.2 kg, 3 ψάρια" />' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label class="form-label">Δόλωμα</label>' +
+          '<input class="form-input" id="lf-bait" placeholder="π.χ. γαρίδα" />' +
+        '</div>' +
+      '</div>' +
+      '<div class="form-group">' +
+        '<label class="form-label">Τοποθεσία</label>' +
+        '<input class="form-input" id="lf-location" placeholder="π.χ. Σεληνια, βορινή πλευρά" />' +
+      '</div>' +
+      '<div class="form-group">' +
+        '<label class="form-label">Σημειώσεις</label>' +
+        '<textarea class="form-textarea" id="lf-notes" placeholder="Τι δούλεψε, τι όχι, τι θα δοκιμάσεις την επόμενη φορά…"></textarea>' +
+      '</div>' +
+      '<div class="form-group">' +
+        '<label class="form-label">Συνθήκες (αυτόματα)</label>' +
+        '<input class="form-input" id="lf-conditions" value="'+escapeHtml(condStr)+'" />' +
+      '</div>' +
+      '<div class="form-buttons">' +
+        '<button class="btn btn-secondary" id="lf-cancel">Άκυρο</button>' +
+        '<button class="btn btn-primary" id="lf-save">Αποθήκευση</button>' +
+      '</div>' +
+    '</div>';
+
+  document.getElementById('lf-cancel').addEventListener('click', () => {
+    wrap.innerHTML = '';
+  });
+  document.getElementById('lf-save').addEventListener('click', () => {
+    const fish = document.getElementById('lf-fish').value.trim();
+    if (!fish){
+      toast('Βάλε τουλάχιστον τι ψάρεψες', 'error');
+      return;
+    }
+    const entry = {
+      id: 'e'+Date.now()+'-'+Math.random().toString(36).slice(2,7),
+      timestamp: Date.now(),
+      fish,
+      size: document.getElementById('lf-size').value.trim(),
+      bait: document.getElementById('lf-bait').value.trim(),
+      location: document.getElementById('lf-location').value.trim(),
+      notes: document.getElementById('lf-notes').value.trim(),
+      conditions: document.getElementById('lf-conditions').value.trim()
+    };
+    state.log.push(entry);
+    saveLog();
+    wrap.innerHTML = '';
+    renderLog();
+    toast('Καταχωρήθηκε ✓', 'success');
+  });
+}
+
+function escapeHtml(s){
+  if (!s) return '';
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DATA LOADING
+═══════════════════════════════════════════════════════════════ */
+async function loadAll(){
+  document.getElementById('refreshBtn').classList.add('spinning');
+  const [w, m] = await Promise.allSettled([
+    fetchWeather(state.loc.lat, state.loc.lng),
+    fetchMarine(state.loc.lat, state.loc.lng)
+  ]);
+  if (w.status === 'fulfilled'){ state.weather = w.value; }
+  else { state.weather = null; console.error('Weather fetch failed:', w.reason); }
+  if (m.status === 'fulfilled'){ state.marine = m.value; }
+  else { state.marine = null; }
+
+  renderToday();
+  renderShoreCard();
+  renderBaro();
+  renderWeatherTab();
+
+  document.getElementById('refreshBtn').classList.remove('spinning');
+
+  if (!state.weather){
+    toast('Χωρίς ίντερνετ — μόνο solunar διαθέσιμο', 'error');
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GPS & LOCATION
+═══════════════════════════════════════════════════════════════ */
+function getGPS(){
+  if (!navigator.geolocation){
+    toast('Δεν υποστηρίζεται GPS', 'error');
+    return;
+  }
+  toast('Λήψη τοποθεσίας…');
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      state.loc = {
+        lat: pos.coords.latitude,
+        lng: pos.coords.longitude,
+        name: 'Η θέση μου'
+      };
+      saveLoc();
+      toast('Νέα θέση: '+state.loc.lat.toFixed(3)+', '+state.loc.lng.toFixed(3), 'success');
+      loadAll();
+      renderCalendar();
+      renderToday();
+    },
+    err => {
+      let msg = 'Δεν βρέθηκε θέση';
+      if (err.code === 1) msg = 'Άρνηση πρόσβασης. Επιτρέψτε από τις ρυθμίσεις.';
+      else if (err.code === 2) msg = 'Δεν διαθέσιμη θέση';
+      else if (err.code === 3) msg = 'Τέλος χρόνου';
+      toast(msg, 'error');
+    },
+    {enableHighAccuracy:false, timeout:10000, maximumAge:300000}
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   UI WIRING
+═══════════════════════════════════════════════════════════════ */
+let toastTimer = null;
+function toast(msg, type){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (type ? ' ' + type : '');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.className = 'toast' + (type ? ' ' + type : '');
+  }, 3200);
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.target;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === target));
+    document.querySelector('main').scrollTop = 0;
+    if (target === 'log') renderLog();
+    if (target === 'calendar') renderCalendar();
+    if (target === 'weather') renderWeatherTab();
+  });
+});
+
+document.getElementById('refreshBtn').addEventListener('click', () => loadAll());
+document.getElementById('loc-btn').addEventListener('click', getGPS);
+
+document.getElementById('cal-prev').addEventListener('click', () => {
+  state.calMonth = new Date(state.calMonth.getFullYear(), state.calMonth.getMonth()-1, 1);
+  renderCalendar();
+});
+document.getElementById('cal-next').addEventListener('click', () => {
+  state.calMonth = new Date(state.calMonth.getFullYear(), state.calMonth.getMonth()+1, 1);
+  renderCalendar();
+});
+
+document.getElementById('modal-backdrop').addEventListener('click', e => {
+  if (e.target.id === 'modal-backdrop'){
+    e.currentTarget.classList.remove('active');
+  }
+});
+
+document.getElementById('log-add-btn').addEventListener('click', showLogForm);
+
+/* ═══════════════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════════════ */
+function init(){
+  renderToday();
+  renderCalendar();
+  renderLog();
+  loadAll();
+  // Register service worker for PWA installability and offline support
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(err => {
+        console.warn('SW registration failed:', err);
+      });
+    });
+  }
+}
+init();
+</script>
+</body>
+</html>
